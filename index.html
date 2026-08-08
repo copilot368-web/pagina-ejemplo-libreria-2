@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Librería - Tienda de Libros</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">Logo Librería</div>
+        <div class="search">
+          <input id="searchInput" type="search" placeholder="Buscar..." />
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="hero-left">
+          <h1 id="heroTitle">Don Quijote de la Mancha</h1>
+          <p class="byline" id="heroAuthor">Miguel de Cervantes Saavedra</p>
+          <p class="synopsis"><strong>Sinopsis</strong><br/><span id="heroSynopsis">Don Quijote recorre la Mancha persiguiendo aventuras caballerescas en compañía de su fiel Sancho Panza.</span></p>
+          <div id="heroDots" class="hero-dots"></div>
+        </div>
+        <div class="hero-right">
+          <img id="heroImg" src="visuales/quijote.jpg" alt="Don Quijote de la Mancha"/>
+          <div class="hero-details">
+            <p class="year">Año: <span id="heroYear">1605</span></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="controls">
+        <div class="tabs">
+          <button class="tab active">Best Seller</button>
+          <button class="tab">Novedades</button>
+          <button class="tab">Infantiles</button>
+          <button class="tab">Ofertas</button>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <aside class="filters">
+          <h3>Filtros</h3>
+          <div class="filter-section">
+            <div class="genre-section-header">
+              <div class="filter-title">Géneros</div>
+              <input id="genreSearch" class="filter-search" type="search" placeholder="Buscar género" />
+            </div>
+            <div class="genre-filters" id="genreCheckboxes">
+              <div class="genre-list"></div>
+              <button id="toggleGenresBtn" class="toggle-genres" type="button">Más géneros</button>
+            </div>
+          </div>
+          <div class="filter-section">
+            <div class="filter-title">Formato</div>
+            <label class="filter-item"><input id="formatTapaDura" type="checkbox"/> <span>Tapa dura</span></label>
+            <label class="filter-item"><input id="formatTapaBlanda" type="checkbox"/> <span>Tapa blanda</span></label>
+            <label class="filter-item"><input id="formatEbook" type="checkbox"/> <span>e-book</span></label>
+            <div style="margin-top:12px">
+              <button id="clearFiltersBtn" class="clear-filters">Limpiar filtros</button>
+            </div>
+          </div>
+        </aside>
+
+        <section class="catalog">
+          <div id="products" class="products-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <button id="cartBtn" class="cart-btn cart-bubble" aria-label="Abrir carrito">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <div id="cartModal" class="cart-modal hidden">
+      <div class="cart-panel">
+        <header class="cart-header">
+          <h2>Tu carrito</h2>
+          <button id="closeCart">Cerrar</button>
+        </header>
+        <div id="cartItems" class="cart-items"></div>
+        <footer class="cart-footer">
+          <div class="total">Total: <span id="cartTotal">$0</span></div>
+          <button id="checkoutBtn" class="checkout">Pagar</button>
+        </footer>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
